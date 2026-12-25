@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="tool"><head><title>Work with Santosh Pitla</title>
+<meta name="claude:search" content="An interactive guide to Santosh Pitla's work in agricultural robotics and AI at the University of Nebraska. A visitor picks who they are and a red field robot drives a route across an aerial map of farm fields, stopping where they should start, each with a next step and contact. The owner can update it by uploading a spreadsheet. Scarlet and gray page with an illustrated farm map; a personal site or engagement guide." data-keep="">
+<meta charset="utf-8" data-keep="">
+<meta name="viewport" content="width=device-width,initial-scale=1" data-keep="">
+<link rel="preconnect" href="https://fonts.googleapis.com" data-keep="">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet" data-keep="">
+<style id="css">
+:root{color-scheme:light dark;
+/* University colors: scarlet #d00000, gray #c7c8ca. To use cream instead of gray, change --second to light-dark(#f5f1e7,#3b3830). */
+--scarlet:light-dark(#d00000,#9c0000);--second:light-dark(#c7c8ca,#3a3b3e);--pale:color-mix(in srgb,var(--second) 40%,var(--bg));
+--bg:light-dark(#fff,#18181a);--ink:light-dark(#1b1b1c,#f0f0f1);--soft:light-dark(#4a4b4e,#bcbdc0);--rule:var(--second);
+--gold:light-dark(#f0c54c,#d9ab33);--soil:light-dark(#6b4630,#5a3b27);--water:light-dark(#005d84,#0b5474);
+--red:#d00000;--link:light-dark(#b00000,#ff9a92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:23px}
+p{margin:0;max-width:66ch}a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+#top{background:var(--scarlet);color:#fff}#work{background:var(--second);padding-top:28px}
+#top :focus-visible{outline-color:#fff}
+#top header{display:grid;gap:10px}
+#top header p{font-size:19px}
+#h1{white-space:pre-line}#roles{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px;font-size:clamp(19px,2.2vw,24px);line-height:1.3}#roles strong{font-weight:600}#roles a{color:#fff;font-weight:600}
+#who,#cat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;border:0}
+#who legend,#cat legend{font-weight:600;padding:0;margin-bottom:8px}
+#who button,#cat button{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 16px;border-radius:6px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+#who button:hover,#cat button:hover{text-decoration:underline}
+#who button[aria-pressed=true]{background:var(--scarlet);color:#fff;border-color:var(--scarlet)}
+#cat button{border-color:transparent}#cat .g0{background:#2f7a3f;color:#fff}#cat .g1{background:var(--soil);color:#fff}#cat .g2{background:var(--water);color:#fff}#cat .g3{background:light-dark(#73325f,#55254a);color:#fff}#cat .g4{background:light-dark(#4c5560,#39414a);color:#fff}#cat .g5{background:var(--gold);color:#14231a}#cat .g6{background:light-dark(#5b6320,#454b19);color:#fff}#cat .g7{background:light-dark(#96471f,#723619);color:#fff}
+#list{display:grid;gap:14px;margin:16px 0 0;padding:0;list-style:none}#path #list li{display:block}
+.board{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px;align-items:stretch}
+#map{position:relative;background:var(--pale);border-radius:8px;padding:26px;display:grid;gap:26px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.plot{position:relative;display:flex;align-items:flex-end;aspect-ratio:1/1.08;overflow:hidden;border-radius:4px;text-decoration:none;color:#14231a}
+.plot>svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}
+.plot.off>svg{opacity:.42}
+.plot b{position:relative;margin:7px;padding:4px 8px;border-radius:3px;box-shadow:0 0 0 2px #fff;font:600 15px/1.2 Barlow,sans-serif}
+.plot.off b{opacity:.72}
+.plot:hover b{text-decoration:underline}
+#route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#route text{font:700 16px Barlow,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+#path{background:var(--bg);color:var(--ink);border-radius:8px;padding:22px}
+#path :focus-visible{outline-color:var(--red)}
+#path h2{font-size:27px}
+#path ol{list-style:none;margin:16px 0;padding:0;display:grid;gap:16px}
+#path li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px}
+#path li>i{font:700 16px/30px Barlow,sans-serif;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;text-align:center}
+#path strong{display:block;line-height:1.25}
+#path li a{font-weight:600}
+.copy{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--red);color:#fff;cursor:pointer}
+.write{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:10px}
+.write blockquote{margin:0;font-size:16px;color:var(--soft)}
+#chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+#chain a{display:block;height:100%;padding:20px;border-radius:6px;text-decoration:none}#chain a:hover h3{text-decoration:underline}#chain h3{margin-bottom:6px}
+.g0{background:#2f7a3f;color:#fff}.g1{background:var(--soil);color:#fff}.g2{background:var(--water);color:#fff}.g3{background:light-dark(#73325f,#55254a);color:#fff}.g4{background:light-dark(#4c5560,#39414a);color:#fff}.g5{background:var(--gold);color:#14231a}.g6{background:light-dark(#5b6320,#454b19);color:#fff}.g7{background:light-dark(#96471f,#723619);color:#fff}
+.grp{background:var(--pale)}.grp:nth-child(even){background:var(--bg)}.grp h2 span{display:inline-block;padding:8px 16px;border-radius:6px}
+#contact{background:var(--scarlet);color:#fff}#contact a{color:#fff}#contact :focus-visible{outline-color:#fff}
+.grp .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:20px 48px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 40px}
+.items article{display:grid;gap:7px;align-content:start;scroll-margin-top:24px}
+.items p{font-size:16.5px}
+.items .st{font-weight:600}
+.items .ls{display:flex;flex-wrap:wrap;gap:2px 18px;font-weight:600}
+.items .ls a{padding:8px 0}
+.items article:target h3{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
+#contact .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
+#contact h2{grid-column:1/-1}
+#contact h3{margin-bottom:6px}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px}
+@media(max-width:1000px){.board{grid-template-columns:minmax(0,1fr)}.plot{aspect-ratio:1/1}.grp .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#chain{grid-template-columns:minmax(0,1fr)}#contact .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#map{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:22px}.plot{aspect-ratio:1/.8}.items{grid-template-columns:minmax(0,1fr)}#who,#cat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#who legend,#cat legend{grid-column:1/-1}#who button,#cat button{padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){.plot>svg{transition:none}}
+#desk{background:var(--bg);border-bottom:4px solid var(--red)}#desk .in{display:grid;gap:16px}
+#drop{display:grid;gap:12px;justify-items:start;border:2px dashed var(--soft);border-radius:8px;padding:26px}
+#drop.over{border-color:var(--red)}#drop input{font:16px Barlow,sans-serif;max-width:100%}
+#drop input::file-selector-button{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 18px;margin-right:12px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);cursor:pointer}
+#say{display:grid;gap:10px}#say ul{margin:0;padding-left:22px}#say li{margin:4px 0;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.copy:disabled{opacity:.55;cursor:default}.plain{background:transparent;color:var(--ink);border:2px solid var(--soft)}
+#cat button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+#start{background:var(--second);min-height:100vh;display:grid;align-items:center;padding:32px max(5vw,16px)}
+#start .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+#start .in>div:first-child{display:grid;gap:18px;justify-items:start}#start p{font-size:19px}
+#start button{font:700 24px "Barlow Semi Condensed",Barlow,sans-serif;width:100%;max-width:420px;min-height:72px;padding:14px 24px;border:3px solid var(--ink);border-radius:8px;cursor:pointer;background:var(--bg);color:var(--ink)}
+#start #go{background:transparent}#start #go.ready{background:var(--scarlet);border-color:var(--scarlet);color:#fff}
+#start :focus-visible{outline-color:var(--ink)}
+#note{background:var(--bg);border-radius:8px;padding:14px 18px;width:100%;max-width:420px;overflow-wrap:anywhere}#note:empty{display:none}#note p{font-size:16px;margin-top:6px}#note ul{margin:6px 0 0;padding-left:20px}
+#art svg{display:block;width:100%;border-radius:8px}
+#bar{padding-block:14px}#bar .in{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:760px){#start .in{grid-template-columns:minmax(0,1fr);gap:28px}#art{max-width:240px}}
+</style></head><body>
+<div id="shell">
+<section id="desk" class="band" hidden=""><div class="in">
+<h2>Update this map</h2>
+<p>Choose your saved spreadsheet. You will see a preview below before anything changes for visitors.</p>
+<div id="drop"><label for="file"><strong>Drop your Excel (.xlsx) or CSV file here, or choose it</strong></label><input type="file" id="file" accept=".xlsx,.csv" multiple=""></div>
+<div id="say" role="status"></div>
+</div></section>
+<section id="start" hidden=""><div class="in"><div>
+<h1>Make your map</h1>
+<p>Upload your spreadsheet, then press Start. Your file stays on your computer.</p>
+<button type="button" id="up">Upload spreadsheet</button>
+<div id="note" role="status"></div>
+<button type="button" id="go">Start</button>
+</div><div id="art"></div></div></section>
+<div id="bar" class="band" hidden=""><div class="in"><button class="copy" id="dl" type="button">Download the finished page</button><button class="copy plain" id="again" type="button">Upload a different file</button><span id="got" role="status"></span></div></div>
+<main>
+<section id="top" class="band"><div class="in">
+<header><h1 id="h1"></h1><ul id="roles"></ul><p id="lead"></p></header>
+</div></section>
+<section id="work" class="band"><div class="in">
+<fieldset id="who"><legend>I am a…</legend></fieldset>
+<fieldset id="cat"><legend>Or browse by category</legend></fieldset>
+<div class="board"><nav id="map" aria-label="Map of initiatives"></nav><div id="path" aria-live="polite"></div></div>
+</div></section>
+<section class="band"><div class="in"><h2 id="sh"></h2><p id="sp" style="margin-top:10px"></p><ul id="chain"></ul></div></section>
+<div id="groups"></div>
+<section id="contact" class="band"><div class="in"></div></section>
+</main>
+<footer class="band" style="padding-block:20px"><div class="in"><span id="foot"></span> <a href="#update-map">Update this map</a></div></footer>
+</div>
+<script type="application/json" id="data">{"page":{"Headline":"Santosh Pitla, Ph.D.\nLet’s Connect. Find your way in.","Role 1":"Co-Director","Role 1 unit":"University of Nebraska AI Institute","Role 1 address":"https://ai.nebraska.edu/","Role 2":"Professor","Role 2 unit":"Biological Systems Engineering, University of Nebraska–Lincoln","Role 2 address":"https://bse.unl.edu/","Introduction":"Each field below is something I work on. Say who you are and follow the robot.","Story heading":"The work, by category","Story text":"Each initiative sits in its main category. Many touch more than one.","Contact heading":"Not sure which field is yours?","Contact text":"Say who you are, what you are trying to do and what would help.","Email":"spitla2@unl.edu","Phone":"402-472-1466","Address":"MAARS Lab, 202 Splinter Labs, 35th and East Campus Loop, Lincoln, Nebraska","Read further 1 text":"MAARS Lab","Read further 1 address":"https://maars.ag/home","Read further 2 text":"AI Institute profile and CV","Read further 2 address":"https://ai.nebraska.edu/meet-our-people/santosh-pitla","Read further 3 text":"Department profile and publications","Read further 3 address":"https://bse.unl.edu/person/santosh-pitla/","Footer":"Details checked December 2026. Follow each link for current dates, deadlines and openings."},"groups":[{"n":"Research","s":"Robots and AI, built in the lab and tested in the field.","t":"Autonomous machines, computer vision and field robotics."},{"n":"Education","s":"Learning by building the real thing.","t":"Degrees, courses and hands-on engineering projects for students."},{"n":"Leadership","s":"Roles I hold in shared institutes and facilities.","t":"Programs and places I help lead for the university and the state."},{"n":"Strategic Initiatives","s":"Big efforts that cross fields, campuses and industries.","t":"Large collaborations that people and organizations can join."},{"n":"Service & Outreach","s":"Sharing expertise with the profession and the public.","t":"Boards, outreach and public service."},{"n":"Entrepreneurship","s":"Taking robotics from the lab to the market.","t":"Companies that turn new technology into a business."}],"items":[{"n":"NU AI Institute","full":"University of Nebraska AI Institute","g":2,"st":"I co-direct it with Adrian Wisnicki, since 2026","t":"One front door to AI across the Lincoln, Omaha, Kearney and Medical Center campuses: research, teaching, workforce and responsible use.","l":[["Contact the institute","https://ai.nebraska.edu/contact/index"],["AI resources","https://ai.nebraska.edu/"]],"pic":"Linked buildings"},{"n":"MAARS Lab","full":"Machine Automation and Agricultural Robotics Lab","g":0,"st":"I direct it, since 2014","t":"Graduate and undergraduate researchers and engineers building ground and aerial robots, computer vision and machine control for agriculture.","l":[["Meet the team","https://maars.ag/meettheteam"],["Lab site","https://maars.ag/home"]],"pic":"Lab building"},{"n":"Flex-Ro","full":"Flex-Ro, the autonomous field robot","g":0,"st":"Working research robot, since 2015","t":"A 3,800-pound, high-clearance machine that steers four ways and plants no-till ground on its own while an operator supervises. It also carries sensors and sprayers.","l":[["Watch the robots","https://maars.ag/robotsinaction"],["Read the story","https://news.unl.edu/article/high-tech-farm-hand-husker-research-team-builds-autonomous-planter"]],"pic":"Robot in crop rows"},{"n":"Weed robots","full":"Robots that spray only the weeds","g":0,"st":"Published research, 2024","t":"Cameras and deep learning pick out Palmer amaranth so the robot treats the weed instead of the whole field.","l":[["Read the paper","https://doi.org/10.3389/frobt.2024.1441371"],["See it spray","https://maars.ag/robotsinaction"]],"pic":"Robot spraying weeds"},{"n":"Drone and robot teams","full":"Drones that work with ground robots","g":0,"st":"USDA grant awarded 2021, papers through 2026","t":"Drones bring seed to a planting robot so it never leaves the row. The same work teaches the two machines to find and track each other.","l":[["About the grant","https://news.unl.edu/article/usda-nifa-grant-to-advance-ag-robot-research"],["2026 paper","https://doi.org/10.1007/s11263-026-03028-2"]],"pic":"Drone and robot"},{"n":"Rogers Memorial Farm","full":"Rogers Memorial Farm","g":2,"st":"I chair the farm, since 2022","t":"About 300 acres of no-till research ground 10 miles east of Lincoln. It hosts research projects, university classes, tours and field days.","l":[["Farm page and contact","https://bse.unl.edu/research-facilities/facilities/rogers-memorial-farm/"]],"pic":"Farm hills and barn"},{"n":"Tractor Test Lab","full":"Nebraska Tractor Test Laboratory","g":4,"st":"I serve on its board, since 2014","t":"The official tractor testing station of the United States, with more than 2,000 tractors tested since 1920.","l":[["Test lab site","https://tractortestlab.unl.edu/"]],"pic":"Test track"},{"n":"Graduate Study","full":"Courses and graduate study","g":1,"st":"I teach and advise","t":"I teach embedded controls, sensors and hydraulics through machines students build themselves. The department offers master’s and doctoral degrees.","l":[["Graduate programs","https://bse.unl.edu/graduate-programs/"],["Undergraduate programs","https://bse.unl.edu/undergraduate-programs"]],"pic":"Campus"},{"n":"Undergraduate Courses","full":"Courses and internships","g":1,"st":"I teach and advise","t":"I teach embedded controls, sensors and hydraulics through machines students build themselves. The department offers master’s and doctoral degrees.","l":[["Explore Hands-on learning","https://bse.unl.edu/graduate-programs/"],["Undergraduate programs","https://bse.unl.edu/undergraduate-programs"]],"pic":"Campus"},{"n":"Product Innovation","full":"BSE Product Innovation (BSE-PI)","g":1,"st":"I direct it, since 2017","t":"A student engineering center that takes on design and prototyping projects for startups, companies and university researchers.","l":[["Request a project","https://bsepi.unl.edu/project-request/"],["Student openings","https://bsepi.unl.edu/opportunities/"]],"pic":"Workbench"},{"n":"Regenerative AI","full":"Regenerative AI Initiative","g":3,"st":"Launched October 2026","t":"Data centers give off heat. This effort asks whether AI and that recovered energy can grow high-value crops all year. Growers, companies and faculty are all involved.","l":[["Launch announcement","https://ard.unl.edu/about-ard/ard-newsletter/october-2026/"]],"pic":"Computers and greenhouse"},{"n":"Digital Ag Hub","full":"Nebraska Digital Agriculture Hub","g":3,"st":"Launched September 2026, I am a participating professor","t":"Brings together more than 40 university teams in precision agriculture, robotics, AI and livestock technology.","l":[["Hub site","https://digitalag.unl.edu/"],["Get the newsletter","https://digitalag.unl.edu/subscribe/"]],"pic":"Center pivot"},{"n":"Robotics Cluster","full":"Heartland Robotics Cluster","g":3,"st":"$25 million federal award, 2022, I am on the university team","t":"Robotics labs, a startup incubator and automation help for Nebraska manufacturers, built by the university, Invest Nebraska and community colleges.","l":[["Cluster site","https://www.heartlandroboticscluster.com/"]],"pic":"Robot arm"},{"n":"Plains Technologies","full":"Plains Technologies LLC","g":5,"st":"Co-founder and CEO of Plains Technologies LLC","t":"This is my startup company focused on Robotic Cover-Crop Drilling and Robot Testbed Development","l":[],"pic":"Robot arm"}],"paths":[{"b":"Farmer or rancher","h":"See it run, then tell us what your field needs","m":"I farm ____ acres of ____ near ____. The job I would most like a robot to take over is ____. I would be open to ____ (a visit, a trial, a phone call).","s":[{"i":"Flex-Ro","h":"Watch the robots work","t":"Planting, spraying and row-following videos from our fields.","l":["See the videos","https://maars.ag/robotsinaction"]},{"i":"Rogers Memorial Farm","h":"Come to the farm","t":"Ask Research Manager Stuart Hoff about the next tour or field day: 402-472-6332.","l":["Email Stuart Hoff","mailto:shoff1@unl.edu"]},{"i":"Regenerative AI","h":"Growing under cover?","t":"If year-round crops on recovered heat interest you, ask me about the new initiative.","l":["Read the announcement","https://ard.unl.edu/about-ard/ard-newsletter/october-2026/"]}]},{"b":"Student","h":"Find a project, then find your degree","m":"I am studying ____ at ____ and hope to start in ____. The MAARS project I keep coming back to is ____ because ____. I have built or coded ____. My CV is attached.","s":[{"i":"MAARS Lab","h":"Look at who does what","t":"Read the team page and pick a project you would want to join.","l":["Meet the team","https://maars.ag/meettheteam"]},{"i":"Product Innovation","h":"Undergraduate? Build things now","t":"Product Innovation brings on students for real engineering projects.","l":["See openings","https://bsepi.unl.edu/opportunities/"]},{"i":"Graduate Study","h":"Going to graduate school?","t":"You need an advisor before admission, so write first. Then apply by March 1 for fall, October 1 for spring or February 1 for summer.","l":["How to apply","https://bse.unl.edu/graduate-programs/"]}]},{"b":"Company or startup","h":"Bring a machine, a problem or a prototype","m":"We are ____ and we make ____. We want to ____ (test, co-develop, sponsor research, hire). Our timeline is ____ and the person to talk to is ____.","s":[{"i":"Product Innovation","h":"Need something engineered?","t":"Send a project request to the student engineering center.","l":["Request a project","https://bsepi.unl.edu/project-request/"]},{"i":"Tractor Test Lab","h":"Need a tractor tested?","t":"Talk to the test lab directly: 402-472-2442.","l":["Contact the lab","https://tractortestlab.unl.edu/"]},{"i":"Robotics Cluster","h":"Automating or launching?","t":"The cluster links robotics startups and manufacturers to labs and support.","l":["Visit the cluster","https://www.heartlandroboticscluster.com/"]}]},{"b":"Researcher","h":"Start with a shared question and a place to test it","m":"I work on ____ at ____. I see a link with your work on ____. I am thinking of ____ (a paper, a proposal to ____, a student exchange), with a deadline of ____.","s":[{"i":"MAARS Lab","h":"See where our work overlaps","t":"Skim the robots and the publications for a fit with yours.","l":["Publications","https://bse.unl.edu/person/santosh-pitla/"]},{"i":"Rogers Memorial Farm","h":"Request field space","t":"The sign-up form covers plots, greenhouse, equipment storage and drone flight zones.","l":["Facility sign-up form","https://docs.google.com/forms/d/e/1FAIpQLSf9GlLtDQg6sKbWK_QnQ5DVN_x5QixICbywldaJ-haY4V70cg/viewform"]},{"i":"Digital Ag Hub","h":"Find the rest of your team","t":"Use the hub to reach other digital agriculture groups at Nebraska.","l":["Contact the hub","https://digitalag.unl.edu/contact-us/"]}]},{"b":"School or community","h":"Get a speaker, a demo or a plain answer about AI","m":"I organize ____ in ____. We expect about ____ people, mostly ____. We would like ____ (a talk, a demonstration, a visit) on or around ____.","s":[{"i":"Flex-Ro","h":"Start with the videos","t":"A quick way to show a class or a meeting what farm robots do.","l":["See the videos","https://maars.ag/robotsinaction"]},{"i":"NU AI Institute","h":"Bring AI questions to the institute","t":"Public engagement and workforce are part of its job.","l":["Contact the institute","https://ai.nebraska.edu/contact/index"]},{"i":"Rogers Memorial Farm","h":"Ask about a group visit","t":"The farm hosts tours and Extension events.","l":["Farm contact","https://bse.unl.edu/research-facilities/facilities/rogers-memorial-farm/"]}]},{"b":"NU faculty or staff","h":"Use what the system already has","m":"I am in ____ at ____ (UNL, UNO, UNMC, UNK). I want to use AI for ____. What I am missing is ____ (partners, computing, training, funding).","s":[{"i":"NU AI Institute","h":"Find tools, training and computing","t":"One directory covers all four campuses.","l":["AI resources","https://ai.nebraska.edu/resources/index"]},{"i":"Digital Ag Hub","h":"Working in agriculture?","t":"Subscribe to the hub’s newsletter.","l":["Subscribe","https://digitalag.unl.edu/subscribe/"]},{"i":"Product Innovation","h":"Need hardware built?","t":"Faculty and graduate students can request a project too.","l":["Request a project","https://bsepi.unl.edu/project-request/"]}]}]}</script>
+<script id="code">
+{
+/* The page's own source, read before anything is drawn, so that a save can rebuild the same page around new content. */
+const own=id=>document.getElementById(id);
+const SRC={keep:[...document.querySelectorAll('[data-keep]')].map(e=>e.outerHTML).join('\n'),title:document.title,css:own('css').textContent,shell:own('shell').innerHTML,code:own('code').textContent};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* live: the page on claude.ai, which saves itself. tool: the file the owner opens on their computer. page: the finished map the tool downloads. */
+const mode=document.documentElement.dataset.mode||'live';
+const build=(d,m='live')=>`<!DOCTYPE html>
+<html lang="en"${m==='live'?'':` data-mode="${m}"`}><head><title>${esc(SRC.title)}</title>
+${SRC.keep}
+<style id="css">${SRC.css}</style></head><body>
+<div id="shell">${SRC.shell}</div>
+<script type="application/json" id="data">${JSON.stringify(d).replace(/</g,'\\u003c')}<\/script>
+<script id="code">${SRC.code}<\/script></body></html>
+`;
+const $=s=>document.querySelector(s);
+const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const okLink=u=>/^(https:\/\/|mailto:)\S+$/i.test(u);
+const a=([t,u])=>okLink(u)?`<a href="${esc(u)}">${esc(t||u)}</a>`:'';
+const live=JSON.parse(own('data').textContent);
+let D=live;
+
+/* ---------- plot artwork, seen from above, light from upper left ---------- */
+const rows=(n,c,w=5,gap=200/n)=>Array.from({length:n},(_,i)=>`<path d="M${gap*i+gap/2} -5V205" stroke="${c}" stroke-width="${w}" stroke-dasharray="7 3"/>`).join('');
+const bot=(x,y,k=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M-14-20h40v52h-40z" fill="#0004"/><g fill="#1b1b1b"><rect x="-25" y="-28" width="9" height="19" rx="3"/><rect x="16" y="-28" width="9" height="19" rx="3"/><rect x="-25" y="9" width="9" height="19" rx="3"/><rect x="16" y="9" width="9" height="19" rx="3"/></g><path d="M-19-20h38M-19 19h38" stroke="#555" stroke-width="5"/><rect x="-13" y="-25" width="26" height="50" rx="3" fill="#d00000"/><path d="M-13-25h26v6h-26z" fill="#ff6a68"/><rect x="-8" y="-10" width="16" height="15" fill="#f4f4f0"/><rect x="-8" y="10" width="16" height="9" fill="#333"/><circle cy="-15" r="3" fill="#f0c54c"/></g>`;
+const roof=(x,y,w,h,a,b)=>`<path d="M${x+9} ${y+9}h${w}v${h}h${-w}z" fill="#0004"/><path d="M${x} ${y}h${w}v${h/2}h${-w}z" fill="${a}"/><path d="M${x} ${y+h/2}h${w}v${h/2}h${-w}z" fill="${b}"/>`;
+const tree=(x,y,r=11)=>`<circle cx="${x+4}" cy="${y+4}" r="${r}" fill="#0003"/><circle cx="${x}" cy="${y}" r="${r}" fill="#2c6e35"/><circle cx="${x-r/4}" cy="${y-r/4}" r="${r*.55}" fill="#58a04a"/>`;
+const drone=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><g transform="translate(16 26)" fill="#0003"><circle cx="-24" cy="-24" r="13"/><circle cx="24" cy="-24" r="13"/><circle cx="-24" cy="24" r="13"/><circle cx="24" cy="24" r="13"/></g><path d="M-24-24 24 24M24-24-24 24" stroke="#222" stroke-width="6"/><g fill="#ffffffb0" stroke="#222" stroke-width="2"><circle cx="-24" cy="-24" r="14"/><circle cx="24" cy="-24" r="14"/><circle cx="-24" cy="24" r="14"/><circle cx="24" cy="24" r="14"/></g><rect x="-11" y="-13" width="22" height="26" rx="5" fill="#f0c54c"/><circle r="4" fill="#222"/></g>`;
+const bgc=c=>`<path d="M0 0h200v200H0z" fill="${c}"/>`;
+const A={
+'Lab building':bgc('#7fb35a')+`<path d="M0 128h200v34H0z" fill="#d9c79a"/>`+roof(28,24,118,72,'#f6f3ea','#cfd2c8')+`<path d="M52 24v72M87 24v72M122 24v72" stroke="#a9ada3" stroke-width="2"/><rect x="70" y="92" width="34" height="8" fill="#444"/>`+bot(166,96,.72,20)+tree(18,112)+tree(174,28,14),
+'Robot in crop rows':bgc('#5b3d29')+rows(9,'#58a83f',9)+`<path d="M78 90h44v120h-44z" fill="#6f4b33"/><path d="M89 95v110M111 95v110" stroke="#d8b483" stroke-width="3" stroke-dasharray="2 7"/>`+bot(100,78,1.55),
+'Robot spraying weeds':bgc('#6b4a30')+rows(7,'#4d9a3a',8)+[[57,34],[114,120],[143,52],[28,96],[86,66]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M0-12 4-3 12-2 5 4 8 12 0 7-8 12-5 4-12-2-4-3z" fill="#b23a78"/><circle r="3.5" fill="#f3c8dc"/></g>`).join('')+`<circle cx="143" cy="52" r="24" fill="#bfe6ffa0" stroke="#fff" stroke-width="2"/><circle cx="57" cy="34" r="20" fill="none" stroke="#fff" stroke-width="3"/>`+bot(143,100,.95),
+'Drone and robot':bgc('#79a944')+rows(8,'#3f8a37',10)+bot(58,104,1.05)+`<path d="M78 88 118 66" stroke="#fff" stroke-width="4" stroke-dasharray="6 6"/>`+drone(142,50,1.05),
+'Farm hills and barn':bgc('#d6b04a')+Array.from({length:9},(_,i)=>`<path d="M-10 ${20+i*26}C50 ${-20+i*26} 90 ${60+i*26} 210 ${-4+i*26}" fill="none" stroke="${i%2?'#6f9c3b':'#b98a2c'}" stroke-width="12"/>`).join('')+`<path d="M-10 6C40 60 20 90 80 118S120 190 210 170" fill="none" stroke="#4d93a8" stroke-width="7"/>`+roof(112,42,56,46,'#c8313a','#98202a')+`<circle cx="186" cy="80" r="11" fill="#e9ece8"/><circle cx="183" cy="77" r="5" fill="#fff"/>`+tree(98,96)+tree(42,52,13),
+'Test track':bgc('#8db45e')+`<rect x="22" y="24" width="156" height="112" rx="56" fill="none" stroke="#0003" stroke-width="34" transform="translate(4 4)"/><rect x="22" y="24" width="156" height="112" rx="56" fill="none" stroke="#9b9c98" stroke-width="32"/><rect x="22" y="24" width="156" height="112" rx="56" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="9 8"/><g transform="translate(100 24) rotate(90)"><rect x="-19" y="6" width="10" height="22" rx="3" fill="#1b1b1b"/><rect x="9" y="6" width="10" height="22" rx="3" fill="#1b1b1b"/><rect x="-13" y="-22" width="6" height="12" fill="#1b1b1b"/><rect x="7" y="-22" width="6" height="12" fill="#1b1b1b"/><rect x="-7" y="-26" width="14" height="34" fill="#1f6f86"/><rect x="-11" y="4" width="22" height="18" rx="2" fill="#f0c54c"/></g>`+roof(76,66,48,30,'#f6f3ea','#cfd2c8'),
+'Campus':bgc('#86b765')+`<path d="M100 0v200M0 84h200" stroke="#e7dcc2" stroke-width="13"/>`+roof(16,14,64,48,'#c9694a','#9d4a32')+roof(122,14,60,48,'#c9694a','#9d4a32')+roof(122,102,60,40,'#c9694a','#9d4a32')+`<circle cx="100" cy="84" r="17" fill="#e7dcc2"/><circle cx="100" cy="84" r="8" fill="#4d93a8"/>`+tree(26,110)+tree(58,118,14)+tree(30,138,9)+tree(88,40,8),
+'Workbench':bgc('#c9b48a')+`<path d="M29 31h150v104H29z" fill="#0003"/><path d="M20 22h150v104H20z" fill="#8c6a48"/><path d="M20 48h150M20 74h150M20 100h150" stroke="#7a5a3c" stroke-width="2"/><rect x="34" y="34" width="54" height="42" fill="#1f6f86"/><path d="M42 44h38M42 52h26M50 34v42" stroke="#cfe9f0" stroke-width="2"/><g transform="translate(128 62)"><path d="${Array.from({length:10},(_,i)=>{const a=i*Math.PI/5,p=(r,d)=>(r*Math.cos(a+d)).toFixed(1)+' '+(r*Math.sin(a+d)).toFixed(1);return (i?'L':'M')+p(20,-.2)+'L'+p(29,-.12)+'L'+p(29,.12)+'L'+p(20,.2)}).join('')}z" fill="#d9dcd8"/><circle r="8" fill="#8c6a48"/></g><rect x="38" y="90" width="66" height="9" rx="4" fill="#d00000"/><rect x="104" y="92" width="30" height="5" fill="#ddd"/>`,
+'Linked buildings':bgc('#5d9fae')+`<path d="M44 36 100 80 156 36M44 126 100 80 156 126" stroke="#fff" stroke-width="7" fill="none"/>`+[[18,14],[132,14],[18,106],[132,106]].map(([x,y])=>roof(x,y,50,38,'#f6f3ea','#cfd8da')).join('')+`<circle cx="106" cy="86" r="27" fill="#0003"/><circle cx="100" cy="80" r="27" fill="#d00000"/><circle cx="100" cy="80" r="16" fill="#fff"/><circle cx="100" cy="80" r="7" fill="#d00000"/>`,
+'Computers and greenhouse':bgc('#8d9a86')+`<path d="M23 25h50v118H23z" fill="#0004"/><path d="M14 16h50v118H14z" fill="#26343a"/>`+[26,48,70,92,114].map(y=>`<rect x="22" y="${y}" width="34" height="12" fill="#3e525a"/><circle cx="29" cy="${y+6}" r="2.5" fill="#7ee08b"/><circle cx="37" cy="${y+6}" r="2.5" fill="#f0c54c"/>`).join('')+`<path d="M64 50h22v44h22" fill="none" stroke="#0003" stroke-width="12" transform="translate(4 4)"/><path d="M64 50h22v44h22" fill="none" stroke="#f05a3c" stroke-width="11"/><path d="M113 25h80v118h-80z" fill="#0003"/><path d="M106 16h80v118h-80z" fill="#cdeedd"/>`+[118,134,150,166].map(x=>`<path d="M${x+4} 22v106" stroke="#3b9444" stroke-width="9" stroke-dasharray="8 3"/>`).join('')+`<path d="M106 16h80v118h-80zM146 16v118M106 55h80M106 94h80" fill="none" stroke="#fff" stroke-width="4"/>`,
+'Center pivot':bgc('#b99a62')+`<circle cx="100" cy="76" r="72" fill="#4c9240"/>`+[60,48,36,24,12].map(r=>`<circle cx="100" cy="76" r="${r}" fill="none" stroke="#6fb556" stroke-width="5"/>`).join('')+`<path d="M100 76V4A72 72 0 0 1 162 40z" fill="#e2bd4e"/><path d="M100 76 38 112A72 72 0 0 1 28 76z" fill="#8bbf5a"/><path d="M103 80 166 114" stroke="#0004" stroke-width="5"/><path d="M100 76 162 110" stroke="#fff" stroke-width="5"/><circle cx="121" cy="87.5" r="4" fill="#222"/><circle cx="142" cy="99" r="4" fill="#222"/><circle cx="162" cy="110" r="4" fill="#222"/><circle cx="100" cy="76" r="8" fill="#d00000"/>`,
+'Robot arm':bgc('#a7b0b2')+`<path d="M0 100h200v36H0z" fill="#59656a"/><path d="M0 104h200M0 132h200" stroke="#c9d0d2" stroke-width="3"/>`+[20,82,156].map(x=>`<path d="M${x+5} 109h26v24h-26z" fill="#0004"/><rect x="${x}" y="105" width="26" height="24" fill="#c99a5b"/><path d="M${x+13} 105v24" stroke="#eed3a5" stroke-width="4"/>`).join('')+`<path d="M52 44 104 30 134 84" stroke="#0003" stroke-width="17" fill="none" transform="translate(7 8)" stroke-linejoin="round"/><circle cx="52" cy="44" r="25" fill="#444d50"/><path d="M52 44 104 30 134 84" stroke="#f0c54c" stroke-width="16" fill="none" stroke-linejoin="round"/><circle cx="52" cy="44" r="13" fill="#d00000"/><circle cx="104" cy="30" r="9" fill="#222"/><path d="M124 84h20M125 84v17M143 84v17" stroke="#222" stroke-width="5"/>`};
+
+
+/* ---------- render ---------- */
+const plot=n=>document.getElementById('p-'+slug(n));
+let cur=null,raf=0;
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+function render(){
+ const g=D.page,t=k=>g[k]||'';
+ $('#h1').textContent=t('Headline');$('#lead').textContent=t('Introduction');
+ $('#roles').innerHTML=[1,2].filter(k=>t('Role '+k)).map(k=>{const u=t(`Role ${k} unit`),l=a([u,t(`Role ${k} address`)])||esc(u);return`<li><strong>${esc(t('Role '+k))}</strong>${l&&', '+l}</li>`}).join('');$('#sh').textContent=t('Story heading');$('#sp').textContent=t('Story text');$('#foot').textContent=t('Footer');
+ $('#map').innerHTML=D.items.map(i=>`<a class="plot" href="#about-${slug(i.n)}" id="p-${slug(i.n)}"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${A[i.pic]||A['Robot in crop rows']}</svg><b class="g${i.g}">${esc(i.n)}</b></a>`).join('')+'<svg id="route" aria-hidden="true"></svg>';
+ $('#who').innerHTML='<legend>I am a…</legend>'+D.paths.map((p,k)=>`<button type="button" id="b-${slug(p.b)}" data-k="${k}">${esc(p.b)}</button>`).join('');
+ const used=D.groups.map((x,k)=>[x,k]).filter(([,k])=>D.items.some(i=>i.g===k));
+ $('#chain').style.gridTemplateColumns=innerWidth>760?`repeat(${used.length>4?3:used.length||1},minmax(0,1fr))`:'';
+ $('#cat').innerHTML='<legend>Or browse by category</legend>'+used.map(([x,k])=>`<button type="button" class="g${k}" id="c-${slug(x.n)}" data-k="${k}">${esc(x.n)}</button>`).join('');
+ $('#chain').innerHTML=used.map(([x,k])=>`<li><a class="g${k}" href="#in-${slug(x.n)}"><h3>${esc(x.n)} (${D.items.filter(i=>i.g===k).length})</h3><p>${esc(x.s)}</p></a></li>`).join('');
+ $('#groups').innerHTML=used.map(([x,k])=>`<section class="band grp" id="in-${slug(x.n)}"><div class="in"><div><h2><span class="g${k}">${esc(x.n)}</span></h2><p style="margin-top:14px">${esc(x.t)}</p></div><div class="items">${D.items.filter(i=>i.g===k).map(i=>`<article id="about-${slug(i.n)}"><h3>${esc(i.full)}</h3><p class="st">${esc(i.st)}</p><p>${esc(i.t)}</p><div class="ls">${i.l.map(a).join('')}</div></article>`).join('')}</div></div></section>`).join('');
+ const more=[1,2,3].map(k=>a([t(`Read further ${k} text`),t(`Read further ${k} address`)])).filter(Boolean).join('<br>');
+ const mail=t('Email');
+ $('#contact .in').innerHTML=`<h2>${esc(t('Contact heading'))}</h2><div><h3>Write to me</h3><p>${esc(t('Contact text'))}</p><p>${a([mail,'mailto:'+mail])}</p></div><div><h3>Call or find the lab</h3><p>${esc(t('Phone'))}<br>${esc(t('Address'))}</p></div>${more?`<div><h3>Read further</h3><p>${more}</p></div>`:''}`;
+ route();
+}
+const catHash=()=>D.groups.findIndex((g,k)=>'#category-'+slug(g.n)===location.hash&&D.items.some(i=>i.g===k));
+const route=()=>{const k=catHash();k<0?show(fromHash()||D.paths[0]):showCat(k)};
+const press=(p,k)=>{for(const b of document.querySelectorAll('#who button'))b.setAttribute('aria-pressed',D.paths[b.dataset.k]===p);for(const b of document.querySelectorAll('#cat button'))b.setAttribute('aria-pressed',+b.dataset.k===k)};
+function showCat(k){
+ cur=null;press(null,k);const g=D.groups[k];
+ for(const i of D.items)plot(i.n).classList.toggle('off',i.g!==k);
+ $('#path').innerHTML=`<h2>${esc(g.n)}</h2><p style="margin-top:8px">${esc(g.t)}</p><ul id="list">${D.items.filter(i=>i.g===k).map(i=>`<li><a href="#about-${slug(i.n)}">${esc(i.full)}</a><br>${esc(i.st)}</li>`).join('')}</ul>`;
+ draw(false);
+}
+const fromHash=()=>D.paths.find(p=>'#for-'+slug(p.b)===location.hash);
+function show(p){
+ cur=p;if(!p){$('#path').innerHTML='';draw(false);return}
+ press(p,-1);
+ const on=p.s.map(s=>s.i);
+ for(const i of D.items)plot(i.n).classList.toggle('off',on.length>0&&!on.includes(i.n));
+ const mail=D.page.Email||'';
+ $('#path').innerHTML=`<h2>${esc(p.h)}</h2><ol>${p.s.map((s,k)=>`<li><i>${k+1}</i><div><strong>${esc(s.h)}</strong>${esc(s.t)} ${s.l?a(s.l):''}</div></li>`).join('')}</ol><div class="write"><strong>${p.s.length?'Then write':'Write'} to me at ${a([mail,'mailto:'+mail])}</strong><blockquote>${esc(p.m)}</blockquote><div><button class="copy" id="cp" type="button">Copy this message</button></div></div>`;
+ $('#cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('Hello Santosh,\n\n'+p.m);b.textContent='Copied. Fill in the blanks.'}catch{getSelection().selectAllChildren($('.write blockquote'));b.textContent='Selected. Copy it from here.'}};
+ draw(true);
+}
+function draw(go){
+ cancelAnimationFrame(raf);
+ const m=$('#map'),W=m.clientWidth,gap=parseFloat(getComputedStyle(m).columnGap),h=gap/2;
+ const box=id=>{const e=plot(id);return{x:e.offsetLeft+e.offsetWidth/2,y:e.offsetTop+e.offsetHeight+h}};
+ const cols=[...new Set(D.items.map(i=>plot(i.n).offsetLeft))].map(x=>x-h).concat(W-h);
+ if(!cur||!cur.s.length||!D.items.length){$('#route').innerHTML='';return}
+ const stops=cur.s.map(s=>box(s.i));
+ const pts=[[h,0]];let[x,y]=pts[0];
+ stops.forEach(s=>{if(Math.abs(s.y-y)>1){const c=cols.reduce((b,v)=>Math.abs(v-x)+Math.abs(v-s.x)<Math.abs(b-x)+Math.abs(b-s.x)-1?v:b);pts.push([c,y],[c,s.y])}pts.push([s.x,s.y]);x=s.x;y=s.y});
+ const d='M'+pts.map(q=>q.join(' ')).join('L');
+ $('#route').innerHTML=`<path d="${d}" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><path id="ln" d="${d}" fill="none" stroke="#d00000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`+stops.map((s,k)=>`<circle cx="${s.x}" cy="${s.y}" r="15" fill="#d00000" stroke="#fff" stroke-width="3"/><text x="${s.x}" y="${s.y+1}">${k+1}</text>`).join('')+`<g id="bot">${bot(0,0,.62)}</g>`;
+ const ln=$('#ln'),L=ln.getTotalLength(),end=L+30,b=$('#bot');
+ const at=v=>{const q=ln.getPointAtLength(Math.min(v,L)),r=ln.getPointAtLength(Math.max(0,Math.min(v,L)-6)),t=Math.atan2(q.y-r.y,q.x-r.x)*180/Math.PI+90,k=Math.max(0,v-L);b.setAttribute('transform',`translate(${q.x+k*Math.sin(t*Math.PI/180)} ${q.y-k*Math.cos(t*Math.PI/180)}) rotate(${t})`)};
+ ln.style.strokeDasharray=L;
+ if(!go||still.matches){ln.style.strokeDashoffset=0;at(end);return}
+ const T=Math.min(4200,1200+L*1.6);let t0;
+ const step=t=>{t0??=t;const f=Math.min(1,(t-t0)/T),e=f*f*(3-2*f);ln.style.strokeDashoffset=L-Math.min(L,e*end);at(e*end);if(f<1)raf=requestAnimationFrame(step)};
+ at(0);ln.style.strokeDashoffset=L;raf=requestAnimationFrame(step);
+}
+
+$('#who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=D.paths[b.dataset.k];show(p);if($('#desk').hidden||mode==='tool')try{history.replaceState(null,'','#for-'+slug(p.b))}catch{}});
+$('#cat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showCat(+b.dataset.k);if($('#desk').hidden||mode==='tool')try{history.replaceState(null,'','#category-'+slug(D.groups[b.dataset.k].n))}catch{}});
+
+/* ---------- reading an .xlsx file: a zip of XML parts ---------- */
+async function unzip(buf){
+ const v=new DataView(buf),u=new Uint8Array(buf),dec=new TextDecoder();let e=buf.byteLength-22;
+ while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)throw Error('zip');
+ const out={};let p=v.getUint32(e+16,true);
+ for(let n=v.getUint16(e+10,true);n--;){
+  const how=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),at=v.getUint32(p+42,true),name=dec.decode(u.subarray(p+46,p+46+nl));
+  const from=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true),raw=u.subarray(from,from+size);
+  out[name.replace(/^\//,'')]=async()=>how?new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():dec.decode(raw);
+  p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+ return out}
+async function readBook(file){
+ const z=await unzip(await file.arrayBuffer()),xml=async n=>new DOMParser().parseFromString(await z[n](),'text/xml');
+ const all=(n,t)=>[...n.getElementsByTagNameNS('*',t)];
+ const text=n=>all(n,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
+ const strings=z['xl/sharedStrings.xml']?all(await xml('xl/sharedStrings.xml'),'si').map(text):[];
+ const rel=Object.fromEntries(all(await xml('xl/_rels/workbook.xml.rels'),'Relationship').map(r=>[r.getAttribute('Id'),r.getAttribute('Target')]));
+ const book={};
+ for(const s of all(await xml('xl/workbook.xml'),'sheet')){
+  const id=[...s.attributes].find(t=>t.localName==='id'&&t.name!=='id')?.value,t=rel[id];if(!t)continue;
+  const part=t[0]==='/'?t.slice(1):'xl/'+t;if(!z[part])continue;
+  book[s.getAttribute('name').trim().toLowerCase()]=all(await xml(part),'row').map(r=>{const row=[];let next=0;
+   for(const c of all(r,'c')){const ref=c.getAttribute('r'),k=ref?[...ref.replace(/\d/g,'')].reduce((n,l)=>n*26+l.charCodeAt(0)-64,0)-1:next;next=k+1;
+    const ty=c.getAttribute('t'),val=all(c,'v')[0]?.textContent??'';
+    row[k]=(ty==='s'?strings[+val]??'':ty==='inlineStr'?text(c):ty==='b'?(val==='1'?'Yes':'No'):val).trim()}
+   return row})}
+ return book}
+
+/* ---------- reading .csv: one tab per file, recognised by its column titles ---------- */
+const TABS={'Page text':['Item','Text'],Categories:['Category','Short line','Section text'],
+ Initiatives:['Show','Map name','Full name','Category','Role or status','Description','Link 1 text','Link 1 address','Link 2 text','Link 2 address','Picture'],
+ Visitors:['Show','Visitor','Heading','Message to copy'],Steps:['Visitor','Step','Initiative','Title','What to do','Link text','Link address']};
+async function readCsv(file){
+ const buf=await file.arrayBuffer();let s;
+ try{s=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{s=new TextDecoder('windows-1252').decode(buf)}
+ s=s.replace(/^\uFEFF/,'');const top=s.split(/\r?\n/,1)[0],sep=[',',';','\t'].reduce((x,y)=>top.split(y).length>top.split(x).length?y:x);
+ const rows=[];let row=[],cell='',q=false;
+ for(let i=0;i<s.length;i++){const ch=s[i];
+  if(q){if(ch!=='"')cell+=ch;else if(s[i+1]==='"'){cell+='"';i++}else q=false}
+  else if(ch==='"'&&!cell)q=true;
+  else if(ch===sep){row.push(cell.trim());cell=''}
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&s[i+1]==='\n')i++;row.push(cell.trim());rows.push(row);row=[];cell=''}
+  else cell+=ch}
+ if(cell||row.length){row.push(cell.trim());rows.push(row)}
+ const head=(rows[0]||[]).map(h=>h.toLowerCase());
+ const tab=Object.keys(TABS).map(t=>[t,TABS[t].filter(h=>head.includes(h.toLowerCase())).length/TABS[t].length]).sort((x,y)=>y[1]-x[1])[0];
+ if(tab[1]<.6)throw Error('csv');
+ return{[tab[0].toLowerCase()]:rows}}
+/* What the page shows now, as spreadsheet tabs, so that one CSV can replace one tab and leave the rest alone. */
+const asBook=d=>({'page text':[TABS['Page text'],...Object.entries(d.page)],categories:[TABS.Categories,...d.groups.map(g=>[g.n,g.s,g.t])],
+ initiatives:[TABS.Initiatives,...d.items.map(i=>['Yes',i.n,i.full,d.groups[i.g].n,i.st,i.t,...(i.l[0]||['','']),...(i.l[1]||['','']),i.pic])],
+ visitors:[TABS.Visitors,...d.paths.map(p=>['Yes',p.b,p.h,p.m])],
+ steps:[TABS.Steps,...d.paths.flatMap(p=>p.s.map((s,k)=>[p.b,String(k+1),s.i,s.h,s.t,...(s.l||['',''])]))]});
+
+/* ---------- turning the spreadsheet into page content ---------- */
+function check(book){
+ const bad=[],warn=[],hidden=[];
+ const yes=s=>/^(yes|y|true|1)$/i.test(s),same=(x,y)=>x.toLowerCase()===y.toLowerCase();
+ const table=(tab,cols)=>{const r=book[tab.toLowerCase()];
+  if(!r||!r.length){bad.push(`The "${tab}" tab is missing or empty.`);return[]}
+  const head=Array.from(r[0],h=>(h||'').toLowerCase()),miss=cols.filter(c=>!head.includes(c.toLowerCase()));
+  if(miss.length){bad.push(`The "${tab}" tab is missing the column ${miss.map(m=>`"${m}"`).join(', ')}.`);return[]}
+  return r.slice(1).map(row=>Object.fromEntries(cols.map(c=>[c,row[head.indexOf(c.toLowerCase())]||'']))).filter(o=>cols.some(c=>c!=='Show'&&o[c]))};
+ const link=(t,u,where)=>{if(!u){if(t)warn.push(`${where}: "${t}" has no web address, so no link will show.`);return null}if(!okLink(u)){bad.push(`${where}: the address "${u}" must start with https:// or mailto:`);return null}return[t||u,u]};
+ const it=book.initiatives;
+ if(it?.length&&!Array.from(it[0],h=>(h||'').toLowerCase()).includes('category')){ // a sheet from before categories
+  const hd=Array.from(it[0],h=>(h||'').toLowerCase()),at=hd.indexOf('map name'),gr=hd.indexOf('group'),end=it[0].length,was={build:'Research',teach:'Education',prove:'Leadership',connect:'Strategic Initiatives'};
+  const pick=row=>{const known=live.groups[live.items.find(i=>same(i.n,row[at]||''))?.g]?.n;if(known)return known;const c=was[(row[gr]||'').toLowerCase()]||'';if(c&&yes(row[hd.indexOf('show')]||''))warn.push(`${row[at]}: this older spreadsheet has no categories, so it went under ${c}.`);return c};
+  book={...book,initiatives:it.map((row,k)=>{const x=[...row];x[end]=k?pick(row):'Category';return x})}}
+ const P=table('Page text',TABS['Page text']),GR=table('Categories',TABS.Categories).filter(g=>g.Category);
+ const IN=table('Initiatives',TABS['Initiatives']);
+ const VI=table('Visitors',TABS['Visitors']).filter(v=>v.Visitor),ST=table('Steps',TABS['Steps']);
+ if(bad.length)return{bad,warn,hidden};
+ if(GR.length>8)bad.push('The "Categories" tab can hold eight categories at most.');
+ const page={};for(const k of Object.keys(live.page)){const r=P.find(p=>same(p.Item,k));page[k]=r?r.Text:live.page[k]} // a row the sheet does not have keeps what the page shows now
+ if(!P.some(p=>same(p.Item,'Role 1'))&&/^I am a professor of .* and co-director of /.test(page.Introduction))page.Introduction=live.page.Introduction; // sheets from before the two roles had their own rows
+ if(page.Headline==='Santosh Pitla builds AI and robots for the farm. Find your way in.')page.Headline=live.page.Headline; // the first headline, still in older sheets
+ for(const k of ['Headline','Email'])if(!page[k])bad.push(`Page text: "${k}" is empty.`);
+ for(const k of [1,2])link(page[`Role ${k} unit`],page[`Role ${k} address`],`Page text, Role ${k}`);
+ for(const k of [1,2,3])link(page[`Read further ${k} text`],page[`Read further ${k} address`],`Page text, Read further ${k}`);
+ const seen=new Set(),items=[];
+ for(const r of IN){const n=r['Map name'];
+  if(!yes(r.Show)){if(n)hidden.push(r);continue}
+  if(!slug(n)){bad.push('Initiatives: a row set to Yes has no map name.');continue}
+  if(seen.has(slug(n))){bad.push(`Initiatives: "${n}" is listed twice.`);continue}seen.add(slug(n));
+  const g=GR.findIndex(x=>same(x.Category,r.Category));if(g<0)bad.push(r.Category?`${n}: "${r.Category}" is not in the Categories tab.`:`${n}: pick a category before showing it.`);
+  if(!r.Description)bad.push(`${n}: add a description before showing it.`);
+  const pic=Object.keys(A).find(k=>same(k,r.Picture));if(!pic)warn.push(`${n}: no matching picture, so it gets the robot in crop rows.`);
+  items.push({n,full:r['Full name']||n,g,st:r['Role or status'],t:r.Description,l:[link(r['Link 1 text'],r['Link 1 address'],n),link(r['Link 2 text'],r['Link 2 address'],n)].filter(Boolean),pic:pic||'Robot in crop rows'})}
+ if(!items.length)bad.push('Every initiative is hidden. Set Show to Yes for at least one.');
+ const paths=[],vs=new Set();
+ for(const v of VI){if(!yes(v.Show))continue;const n=v.Visitor;
+  if(vs.has(slug(n))){bad.push(`Visitors: "${n}" is listed twice.`);continue}vs.add(slug(n));
+  const s=[];
+  for(const q of ST.filter(q=>same(q.Visitor,n)).sort((x,y)=>x.Step-y.Step)){
+   const it=items.find(i=>same(i.n,q.Initiative));
+   if(it)s.push({i:it.n,h:q.Title,t:q['What to do'],l:link(q['Link text'],q['Link address'],`${n}, step ${q.Step}`)});
+   else if(hidden.some(h=>same(h['Map name'],q.Initiative)))warn.push(`${n}: the stop at ${q.Initiative} is skipped because it is hidden.`);
+   else warn.push(`${n}: a stop is skipped because "${q.Initiative}" does not match any map name in Initiatives.`)}
+  if(!s.length)warn.push(`${n}: this route has no stops left, so visitors only see the message.`);
+  paths.push({b:n,h:v.Heading,m:v['Message to copy'],s})}
+ if(!paths.length)bad.push('Every visitor is hidden. Set Show to Yes for at least one.');
+ for(const q of ST)if(q.Visitor&&!VI.some(v=>same(v.Visitor,q.Visitor)))warn.push(`Steps: "${q.Visitor}" does not match any visitor in the Visitors tab, so that stop is skipped.`);
+ const groups=GR.map(g=>({n:g.Category,s:g['Short line'],t:g['Section text']})),data={page,groups,items,paths};
+ const allText=JSON.stringify(data).toLowerCase();
+ for(const h of hidden)for(const w of new Set([h['Map name'],h['Full name']]))if(w.length>3&&!items.some(i=>same(i.n,w))&&allText.includes(w.toLowerCase())){warn.push(`"${w}" is hidden but still mentioned in other text on the page. Search your spreadsheet for it.`);break}
+ return{bad,warn,hidden,data}}
+
+/* ---------- the update desk ---------- */
+const tool=mode==='tool',say=tool?$('#note'):$('#say'),li=x=>`<ul>${x.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+let shown='',next=null,book=asBook(live),w=0;
+function preview(d){D=d;if(!tool)render()}
+const saved=f=>`${f.name}, last saved ${new Date(f.lastModified).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit',month:'short',day:'numeric'})}`;
+async function take(files){
+ files=[...files];if(!files.length)return;next=null;$('#go').classList.remove('ready');preview(live);
+ let r,file;
+ try{const b={...(files.some(f=>/\.xlsx$/i.test(f.name))?asBook(live):book)};
+  for(file of files){const got=/\.xlsx$/i.test(file.name)?await readBook(file):await readCsv(file);Object.assign(b,got)}
+  r=check(b);if(!r.bad.length)book=b
+ }catch(e){say.innerHTML=`<strong>${esc(file.name)} could not be read. Nothing has changed.</strong><p>${e.message==='csv'?'Its first row does not match any tab of your spreadsheet. Keep the column titles in row 1 as they were.':'Save it as an Excel workbook (.xlsx) or a CSV file and try again.'}</p>`;return}
+ if(r.bad.length){say.innerHTML=`<strong>Fix ${r.bad.length===1?'this':'these'} in the spreadsheet, save it, and choose it again. Nothing has changed.</strong>${li(r.bad)}`;return}
+ next=r.data;preview(next);
+ if(tool){shown=files.map(saved).join('; ');$('#go').classList.add('ready');$('#go').focus();say.innerHTML=`<strong>Your spreadsheet is ready. Press Start.</strong><p>${esc(files.map(saved).join('; '))}</p><p>${next.items.length} initiatives will show, ${r.hidden.length} stay hidden.</p>${r.warn.length?`<p>Worth a look:</p>${li(r.warn)}`:''}`;return}
+ say.innerHTML=`<p>${esc(files.map(saved).join('; '))}</p><strong>Preview is ready below: ${next.items.length} initiatives showing, ${r.hidden.length} hidden.</strong>${r.hidden.length?`<p>Hidden: ${esc(r.hidden.map(h=>h['Map name']).join(', '))}</p>`:''}${r.warn.length?`<p>Worth a look:</p>${li(r.warn)}`:''}<div class="acts"><button class="copy" id="save" type="button">Save to the map</button><button class="copy plain" id="undo" type="button">Discard</button></div><p id="res"></p>`;
+ $('#undo').onclick=()=>{next=null;book=asBook(live);$('#file').value='';say.textContent='Discarded. The map is unchanged.';preview(live)};
+ $('#save').onclick=save}
+function download(){
+ const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([build(next,'page')],{type:'text/html'}));l.download='my-map.html';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),9000);
+ $('#got').textContent='Look for my-map.html in your Downloads folder. That is the page to share or put on a website.'}
+async function save(){
+ const b=$('#save'),res=$('#res'),d=next;b.disabled=true;res.textContent='Saving…';
+ const no='Only the owner can save. Open this page on claude.ai, signed in to the account that made it.';
+ try{const art=await window.claude?.use?.('artifact');
+  if(!art){res.textContent=no;b.disabled=false;return}
+  try{sessionStorage.setItem('map-saved','1')}catch{}
+  await art.publish(build(d));res.textContent='Saved. The page will refresh with your changes.'
+ }catch(e){try{sessionStorage.removeItem('map-saved')}catch{}
+  b.disabled=false;res.textContent=['not_writer','not_granted','capability_disabled','not_declared'].includes(e?.code)?no:e?.code==='conflict'?'A newer version was saved somewhere else. When the page refreshes, choose your file again.':'It did not save. Wait a minute and press the button again.'}}
+$('#file').onclick=e=>{e.target.value=''};
+$('#file').onchange=e=>take(e.target.files);
+const drop=$('#drop');
+for(const t of ['dragover','dragleave','drop'])drop.addEventListener(t,e=>{e.preventDefault();drop.classList.toggle('over',t==='dragover');if(t==='drop')take(e.dataTransfer.files)});
+function desk(){if(mode!=='live')return;const on=location.hash==='#update-map';if(on||!next)$('#desk').hidden=!on;if(on)$('#desk').scrollIntoView()}
+addEventListener('hashchange',()=>{desk();const p=fromHash(),k=catHash();if(p&&p!==cur)show(p);else if(k>=0)showCat(k)});
+
+if(mode!=='live')$('footer a').remove();
+if(tool){
+ const main=$('main'),foot=$('footer'),screen=on=>{$('#start').hidden=!on;$('#bar').hidden=main.hidden=foot.hidden=on;scrollTo(0,0)};
+ $('#art').innerHTML=`<svg viewBox="0 0 200 170" aria-hidden="true">${A['Robot in crop rows']}</svg>`;
+ $('#up').onclick=()=>{$('#file').value='';$('#file').click()};
+ $('#go').onclick=()=>{if(!next){if(!$('#note').textContent)say.innerHTML='<strong>Upload your spreadsheet first.</strong>';$('#up').focus();return}screen(false);w=$('#map').clientWidth;$('#got').textContent=`Showing ${shown}`;render()};
+ $('#dl').onclick=download;$('#again').onclick=()=>screen(true);
+ for(const t of ['dragover','drop'])$('#start').addEventListener(t,e=>{e.preventDefault();if(t==='drop')take(e.dataTransfer.files)});
+ screen(true)
+}else render();
+desk();
+try{if(sessionStorage.getItem('map-saved')){sessionStorage.removeItem('map-saved');$('#desk').hidden=false;say.innerHTML='<strong>Saved. This is your updated map.</strong>'}}catch{}
+if(/^#about-/.test(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView();
+w=$('#map').clientWidth;
+const ro=new ResizeObserver(()=>{const n=$('#map').clientWidth;if(n!==w){w=n;$('#chain').style.gridTemplateColumns=innerWidth>760?`repeat(${$('#chain').children.length>4?3:$('#chain').children.length},minmax(0,1fr))`:'';draw(false)}});ro.observe($('#map'));
+}
+</script></body></html>
